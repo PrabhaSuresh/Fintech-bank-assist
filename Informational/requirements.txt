@@ -1,0 +1,16 @@
+# Core
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+
+# Auth
+passlib[bcrypt]>=1.7.4
+python-jose[cryptography]>=3.3.0
+python-multipart>=0.0.9        # required for OAuth2PasswordRequestForm
+
+# LangGraph agent
+langgraph>=0.1.0
+langchain-core>=0.2.0
+langchain-openai>=0.1.0
+
+# Env
+python-dotenv>=1.0.0

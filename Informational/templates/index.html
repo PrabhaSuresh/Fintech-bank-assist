@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Informational Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-color: #1e3a8a; /* Deep Royal Blue */
+            --brand-hover: #172554;
+            --accent-color: #3b82f6;
+            --bg-color: #f3f4f6;
+            --surface-color: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --success-bg: #ecfdf5;
+            --success-text: #065f46;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--surface-color);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styling */
+        .header {
+            background: var(--brand-color);
+            padding: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            margin: 0;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Form Styling */
+        form {
+            padding: 30px 30px 10px 30px;
+        }
+
+        label {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            margin-top: 20px;
+        }
+        
+        label:first-of-type {
+            margin-top: 0;
+        }
+
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box; /* Fixes padding width issue */
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #f9fafb;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            background: white;
+        }
+
+        /* Uppercase specific styling */
+        .uppercase-mode {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: var(--brand-color);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Response Box Styling */
+        .response-wrapper {
+            padding: 0 30px 30px 30px;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .response-box {
+            background: var(--success-bg);
+            border: 1px solid #d1fae5;
+            color: var(--text-primary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            position: relative;
+        }
+
+        .response-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--success-text);
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.05em;
+        }
+
+        pre {
+            white-space: pre-wrap;       /* Wraps text nicely */
+            word-wrap: break-word;       /* Prevents overflow */
+            font-family: 'Roboto', sans-serif; /* Matches body font */
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2>Banking Assistant</h2>
+            <div class="subtitle">Informational Support Portal</div>
+        </div>
+
+        <form method="post" action="/process">
+            <label for="acc_id">Account ID</label>
+            <input 
+                type="text" 
+                id="acc_id"
+                name="acc_id" 
+                class="uppercase-mode"
+                placeholder="Ex: ACCT-8899"
+                value="{{ acc_id if acc_id else '' }}" 
+                oninput="this.value = this.value.toUpperCase()"
+                required
+            >
+
+            <label for="query">Inquiry Details</label>
+            <textarea 
+                name="query" 
+                id="query"
+                rows="4" 
+                placeholder="Please describe your issue or question..." 
+                required>{{ query if query else '' }}</textarea>
+
+            <button type="submit">Submit Inquiry</button>
+        </form>
+
+        {% if response %}
+        <div class="response-wrapper">
+            <div class="response-box">
+                <span class="response-label">System Response</span>
+                <pre>{{ response }}</pre>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

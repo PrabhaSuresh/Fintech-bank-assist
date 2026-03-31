@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Bank | Technical Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* THEME: Royal Blue (Unified Identity)
+           These variables match the previous "Banking Informational Assistant"
+        */
+        :root {
+            --brand-color: #1e3a8a; /* Deep Royal Blue */
+            --brand-hover: #172554;
+            --accent-color: #3b82f6; /* Bright Blue */
+            --bg-color: #f3f4f6;
+            --surface-color: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            
+            /* Specific to Tech Support: Warning Colors */
+            --warning-bg: #fffbeb;
+            --warning-text: #92400e;
+            --warning-border: #fcd34d;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--surface-color);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Unified Header Style */
+        .header {
+            background: var(--brand-color);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        h2 {
+            margin: 0;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 30px;
+        }
+
+        /* Security Alert Box */
+        .security-alert {
+            background-color: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            color: var(--warning-text);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .security-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Form Styling */
+        label {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #f9fafb;
+            margin-bottom: 20px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            background: white;
+        }
+
+        /* Uppercase Logic Styling */
+        .uppercase-mode {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--brand-color); /* Using Brand Color for primary action */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: var(--brand-hover);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Chat / Response Layout */
+        .response-wrapper {
+            margin-top: 10px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .chat-row {
+            display: flex;
+            margin-bottom: 15px;
+            flex-direction: column;
+        }
+
+        .chat-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .chat-bubble {
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            max-width: 100%;
+        }
+
+        /* User Message Style */
+        .user-msg .chat-label {
+            align-self: flex-end;
+        }
+        .user-msg .chat-bubble {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            text-align: right;
+        }
+
+        /* Agent Message Style */
+        .agent-msg .chat-label {
+            align-self: flex-start;
+            color: var(--brand-color);
+        }
+        .agent-msg .chat-bubble {
+            background-color: #eff6ff; /* Very light blue */
+            border: 1px solid #dbeafe;
+            color: var(--brand-color);
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2>ABC Bank Technical Support</h2>
+            <div class="subtitle">Secure IT Help Desk</div>
+        </div>
+
+        <div class="content-area">
+            
+            <div class="security-alert">
+                <span class="security-icon">⚠️</span>
+                <span><strong>Security Reminder:</strong> Our support team will never ask for your PIN, Password, or OTP.</span>
+            </div>
+
+            <form method="post" action="/technical-chat">
+                
+                <label for="acc_id">Account ID / User ID</label>
+                <input 
+                    type="text" 
+                    id="acc_id"
+                    name="acc_id" 
+                    class="uppercase-mode"
+                    placeholder="EX: USER-9988"
+                    value="{{ acc_id if acc_id else '' }}" 
+                    oninput="this.value = this.value.toUpperCase()"
+                    required
+                >
+
+                <label for="query">Describe Your Issue</label>
+                <textarea 
+                    name="query" 
+                    id="query"
+                    placeholder="E.g., Error 503 when accessing the dashboard..." 
+                    required>{{ query if query else '' }}</textarea>
+
+                <button type="submit">Start Support Session</button>
+            </form>
+
+            {% if response %}
+            <div class="response-wrapper">
+                
+                <div class="chat-row user-msg">
+                    <span class="chat-label">Your Query</span>
+                    <div class="chat-bubble">
+                        {{ query }}
+                    </div>
+                </div>
+
+                <div class="chat-row agent-msg">
+                    <span class="chat-label">Technical Support Agent</span>
+                    <div class="chat-bubble">
+                        {{ response }}
+                    </div>
+                </div>
+
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>
